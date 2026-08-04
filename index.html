@@ -1656,6 +1656,7 @@ async function submitForm() {
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
 <script>
 async function chargerActu() {
     try {
@@ -1668,7 +1669,11 @@ async function chargerActu() {
             const response = await fetch("actualites/" + fichier);
 
             if (response.ok) {
-                const markdown = await response.text();
+                let markdown = await response.text();
+
+                // Supprime les métadonnées YAML du début du fichier
+                markdown = markdown.replace(/^---[\s\S]*?---/, "");
+
                 contenu += marked.parse(markdown);
             }
         }
@@ -1683,6 +1688,7 @@ async function chargerActu() {
 }
 
 chargerActu();
+</script>
 </script>
 </body>
 </html>
