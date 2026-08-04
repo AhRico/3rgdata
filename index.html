@@ -767,6 +767,7 @@ footer {
     <li><a href="#president">Le Président</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#ia">IA & Data</a></li>
+	<li><a href="#actualites">Actualités</a></li>
     <li><a href="#juridique">Accompagnement juridique</a></li>
     <li><a href="#territory">Territoire</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -891,6 +892,7 @@ footer {
   </div>
 </section>
 
+
 <!-- ─── MOT DU PRÉSIDENT ─── -->
 <section id="president" style="background: var(--white); padding: 100px 5%;">
   <div style="max-width: 860px; margin: 0 auto;">
@@ -961,6 +963,17 @@ footer {
     </div>
   </div>
 </section>
+
+<!-- ─── ACTU ─── -->
+
+<section id="actualites">
+    <h2>Actualités</h2>
+
+    <div id="news-container">
+        <!-- Les actualités apparaîtront ici -->
+    </div>
+</section>
+
 
 <!-- ─── SERVICES ─── -->
 <section id="services">
@@ -1641,6 +1654,35 @@ async function submitForm() {
     btn.style.opacity = '1';
   }
 }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+async function chargerActu() {
+    try {
+        const liste = await fetch("actualites/actualites.json");
+        const fichiers = await liste.json();
+
+        let contenu = "";
+
+        for (const fichier of fichiers) {
+            const response = await fetch("actualites/" + fichier);
+
+            if (response.ok) {
+                const markdown = await response.text();
+                contenu += marked.parse(markdown);
+            }
+        }
+
+        document.getElementById("news-container").innerHTML = contenu;
+
+    } catch (e) {
+        console.error(e);
+        document.getElementById("news-container").innerHTML =
+            "<p>Aucune actualité disponible.</p>";
+    }
+}
+
+chargerActu();
 </script>
 </body>
 </html>
